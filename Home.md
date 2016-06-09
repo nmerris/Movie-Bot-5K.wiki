@@ -5,6 +5,7 @@ After the screenshots is a section with my thoughts and some usage/technical not
 ### Phone screenshots
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wX2d5R0VkYVV4UEk)
 Above Left: ActivityHome hosting FragmentMovieFiltersSpinner and FragmentMovieGrid
+   
 Right: genre spinner dialog
 
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wT3lBTlZWa1JDZlU)
