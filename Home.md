@@ -1,10 +1,13 @@
 ## **Welcome to the wiki for MovieBot5000!**
-#### my second Android project in the Udacity Android developer nanodegree program.
+#### my second project in the Udacity Android nanodegree program
+After the screenshots is a section with my thoughts and some usage/technical notes.
 
 ### Phone screenshots
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wX2d5R0VkYVV4UEk)
+Above Left: ActivityHome, Right: Genre spinner dialog
 
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wT3lBTlZWa1JDZlU)
+
 
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wLU9oV3BsRUdDSFE)
 
