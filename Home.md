@@ -79,4 +79,13 @@ The other big-picture design mistake I made was relying too heavily on the sqlit
 * sqlite database uses four tables to keep track of movie data: movies (each record is constrained to be unique based on the movieId), credits, reviews, and videos (no unique constraint on the last three tables)
 * Loaders are used to query the db
 * custom FloatingActionButton.Behavior class that fades the FAB in and out as the details layout is scrolled
-* ActivitySingleFragment is a base class I used to reduce some repeated fragment transaction code, subclassing activities can choose what fragment it should display, and if desired, what layout it should use"
+* ActivitySingleFragment is a base class I used to reduce some repeated fragment transaction code, subclassing activities can choose what fragment it should display, and if desired, what layout it should use
+
+### Attention to Details
+* custom 9 patch image is used to animate the movie filter spinners, which match the color scheme of the app
+* split toolbar in tablet mode: the toolbar above the movie grid is set as the support action bar, while the toolbar above the movie details pane is used to show the movie title and tagline
+* loss of internet while using app displays an appropriate message to user, as opposed to just showing a blank screen
+* movie details sections that contain no data are stripped from the layout, for example if a movie has no reviews associated with it, the entire reviews section is removed from the screen
+* app goes to full screen in phone landscape when viewing movie details or the full credits list, which I thought worked well, especially considering how easy it is to swipe left and right with the ViewPager
+* if a movie lacks a tagline, the title is centered in the second pane toolbar, because otherwise it looks off center
+* the array that is used to populate the release date filter spinner is computed every time the app starts from dead, and it auto updates to include the current year as needed
