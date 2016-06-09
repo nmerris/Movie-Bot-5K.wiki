@@ -4,17 +4,13 @@ After the screenshots is a section with my thoughts and some usage/technical not
 
 ### Phone screenshots
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wX2d5R0VkYVV4UEk)
-Above Left: ActivityHome hosting FragmentMovieFiltersSpinner and FragmentMovieGrid
-   
-Right: genre spinner dialog
+Above Left: ActivityHome hosting FragmentMovieFiltersSpinner and FragmentMovieGrid, Right: genre spinner dialog
 
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wT3lBTlZWa1JDZlU)
-Above Left: ActivityMovieDetailsPager hosting FragmentMovieDetails with FloatingActionButton indicating 'saved favorite'
-Right: ActivityMovieDetailsPager mid-swipe between ViewPager fragments
+Above Left: ActivityMovieDetailsPager hosting FragmentMovieDetails with FloatingActionButton indicating 'saved favorite', Right: ActivityMovieDetailsPager mid-swipe between ViewPager fragments
 
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wLU9oV3BsRUdDSFE)
-Above Left: ActivityMovieDetailsPager hosting MovieDetailsFragment (Pulp Fiction)
-Right: share dialog to share a link to a video
+Above Left: ActivityMovieDetailsPager hosting MovieDetailsFragment (Pulp Fiction), Right: share dialog to share a link to a video
 
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wakxkZGRoLUpZSE0)
 Above: ActivityHome hosting FragmentMovieGrid and FragmentMovieFiltersSpinner
