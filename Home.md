@@ -1,6 +1,20 @@
 ## **Welcome to the wiki for MovieBot5000!**
 #### my second project in the Udacity Android nanodegree program
-After the screenshots is a section with my thoughts and some usage/technical notes.
+After the screenshots is a section with my thoughts and some usage/technical notes.    
+       
+         !!!! ANYONE RUNNING THIS APP: YOU NEED TO HAVE A THEMOVIEDB.ORG API KEY !!!!    
+         They are free and require minimal info to sign up, only requires a username and email address.   
+         If you want to sign up: https://www.themoviedb.org/account/signup
+    
+         After signing up, go to account and click the API link, there you will find your key.    
+    
+         You need to put the key in your computer's user directory 'gradle.properties' file.     
+         On my PC, this was located in [user home]\.gradle\gradle.properties     
+         If this file does not exist, you must create it.     
+         Finally, you need to add the following line: MyMovieDbApiKey="[your personal api key here]"    
+
+         This is the line in the build.gradle file that will inject your key into the code:
+         it.buildConfigField 'String', 'THE_MOVIE_DB_API_KEY', MyMovieDbApiKey
 
 ### Phone screenshots
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wX2d5R0VkYVV4UEk)
