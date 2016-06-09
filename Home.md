@@ -5,7 +5,6 @@ After the screenshots is a section with my thoughts and some usage/technical not
          !!!! TO RUN THIS APP: YOU NEED TO HAVE A THEMOVIEDB.ORG API KEY !!!!
          They are free and require minimal info to sign up.
          If you want to sign up: https://www.themoviedb.org/account/signup
-
          After signing up, go to account and click the API link to find your key.
 
          Put the key in your computer's user directory 'gradle.properties' file.
