@@ -12,7 +12,7 @@ _Above Left_: ActivityMovieDetailsPager hosting FragmentMovieDetails with Floati
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wLU9oV3BsRUdDSFE)
 _Above Left_: ActivityMovieDetailsPager hosting MovieDetailsFragment (Pulp Fiction), _Right_: share dialog to share a link to a video
 
-![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wakxkZGRoLUpZSE0)
+![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72wakxkZGRoLUpZSE0)           
 _Above_: ActivityHome hosting FragmentMovieGrid and FragmentMovieFiltersSpinner
 
 ![](https://drive.google.com/uc?export=download&id=0B8gBPER4i72weVVSN1VQVHRJRm8)
