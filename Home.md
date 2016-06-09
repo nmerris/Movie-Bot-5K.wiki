@@ -54,10 +54,29 @@ While viewing movie details, SWIPE left or right to browse between the other mov
 The app will start on this screen if it detects that there is no connection available to themoviedb, AND if you have at least one favorite saved.  You can also navigate to the Favorites Screen by choosing it from the toolbar menu in Home Screen.  Just like in Home Screen, simply click a movie thumbnail to view it\'s details.  Clicking UP from here will take you back to Home Screen.
 
 ### Technical Notes
-MovieBot5000 was the second serious attempt I have made to write an Android app.  Just like I did in my first app, I decided I should make it better and more useful than the basic requirements laid out in the project rubric.  I also wanted to make it intuitive, and to try very hard to make it behave like a professional app.. in short, I wanted to create something I could be proud of.  If you are running this app from Android Studio, use 'N8LOG' to filter the logcat output, if you want to see the basic inner workings of my app.    
+MovieBot5000 was the second serious attempt I have made to write an Android app.  Just like I did in my first app, I decided I should make it better and more useful than the basic requirements laid out in the project rubric.  I also wanted to make it intuitive, and to try very hard to make it behave like a professional app.. in short, I wanted to create something I could be proud of.  I put a lot of effort in commenting and documenting my code, it's something I am very particular about, please feel free to browse through it for a much more detailed explanation of all the meaty parts of my app.  If you are running this app from Android Studio, use 'N8LOG' to filter the logcat output, if you want to see the basic inner workings of my app.    
      
 I am mostly happy with the way this app turned out; however there are a few things I would change if I had infinite time.  First, the adding and removing of favorites is not robust enough.. ie if you rapidly click the FAB favorites button, one of the images may not end up being saved to the local device.  I believe I need to write a customer executor for Picasso, because as I understand it, the default Picasso singleton instance only uses 3 threads. Either that or maybe just prevent further clicks from doing anything while the last click is still executing.  Similarly, I had trouble getting Picasso to download a bunch of images to save locally, like when a movie has 70 credits and each one has an image, Picasso just wasn't handling it well.  I am ashamed to admit that I just limited the number of favorites credits to 4.   
        
 The other big-picture design mistake I made was relying too heavily on the sqlite database.  In stage one of this app  I used a singleton to manage almost all the data.  This worked rather well I thought.  After reading up on the use of singletons, it seemed to me they are rather controversial (at least on StackOverflow), so I decided to avoid using them entirely.  I regret that.  Constantly querying the db through the ContentProvider is just kind of clunky, and slower.  I should query and update the db as infrequently as possible, like when new movie data comes in from an API fetch, or when populating the movie grid.  Ironically I ended up passing a list of movieIds around between the fragments anyway, and it would have been nice if I just had a single class to keep track of all the currently displayed movies, and their data.
 
- 
+### Third Party Libraries Used
+[Picasso](http://square.github.io/picasso/)     
+[Butterknife](http://jakewharton.github.io/butterknife/)
+
+### Design Highlights
+* added movie filter options that update the movie list in real time: genre, rating, and release date
+* arrays that back the spinners for genre and rating are programmatically updated each time the app is started from dead, this guarantees that the selectable list is up to date with themoviedb.org
+* added credits with thumbnail images of each cast member
+* saved movie poster, backdrop, and the first four credits thumbnail images to local device storage, so that the app can be used to view favorites even without internet
+* app startup logic starts the app in ActivityFavorites (as opposed to ActivityHome) if it detects that there is no connection to themoviedb.org server AND if the user has at least one favorite saved
+* placeholder images are used everywhere Picasso is used to insert an image into the layout, which (in my experience) keeps GridView happy and less glitchy, and also makes the UI look nicer when a particular cast member does not have a thumbnail image
+* redundant network calls are minimized, two examples: rotating the device does not just fire off another async task to fetch data from themoviedb.org, and changing a movie filter setting to the same setting (ie clicking the same genre twice in a row) will not fire off another async network fetch task
+* saves your last app 'state': app keeps track of your last selected favorite and non-favorite movie, and if possible, will show you the same movie even after the entire process has been killed off by Android
+* in tablet mode, the second pane (the details view) will never start 'empty': first it will try to show your last viewed movie, but if it can't (because perhaps the user removed that movie from their favorites list and never selected another), it will show the first movie in the grid
+* implemented a ViewPager in phone mode, allowing the user to swipe left and right to go through all the details views of all the movies that were in their grid, both for favorites and non-favorites
+* I am aware that there are 3rd party tools that can be used to make content providers, but I needed the experience, so I wrote my own database contract class and content provider
+* sqlite database uses four tables to keep track of movie data: movies (each record is constrained to be unique based on the movieId), credits, reviews, and videos (no unique constraint on the last three tables)
+* Loaders are used to query the db
+* custom FloatingActionButton.Behavior class that fades the FAB in and out as the details layout is scrolled
+* ActivitySingleFragment is a base class I used to reduce some repeated fragment transaction code, subclassing activities can choose what fragment it should display, and if desired, what layout it should use"
