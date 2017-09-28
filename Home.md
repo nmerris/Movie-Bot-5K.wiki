@@ -1,5 +1,7 @@
 ## **Welcome to the wiki for MovieBot5000!**
 #### my second project in the Udacity Android nanodegree program
+#### I wrote this app from blank pages, no templates were used.
+
 After the screenshots is a section with my thoughts and some usage/technical notes.    
        
          !!!! TO RUN THIS APP: YOU NEED TO HAVE A THEMOVIEDB.ORG API KEY !!!!
